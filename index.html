@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Interactivo</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <h1>Dashboard</h1>
+            <div class="header-controls">
+                <input type="text" placeholder="Buscar..." class="search-bar">
+                <button id="refreshBtn">🔄 Actualizar datos</button>
+            </div>
+        </header>
+
+        <nav class="dashboard-nav">
+            <ul>
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#">Métricas</a></li>
+                <li><a href="#">Reportes</a></li>
+                <li><a href="#">Configuración</a></li>
+            </ul>
+        </nav>
+
+        <main class="dashboard-main">
+            <section class="metrics-cards">
+                <!-- Las métricas se generan aquí -->
+            </section>
+
+            <section class="data-table-section">
+                <h2>Transacciones
+                    <select id="productFilter">
+                        <option value="all">Todos los productos</option>
+                        <option value="Producto A">Producto A</option>
+                        <option value="Producto B">Producto B</option>
+                        <option value="Producto C">Producto C</option>
+                    </select>
+                </h2>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Producto</th>
+                            <th>Fecha</th>
+                            <th>Monto</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Se llena con JS -->
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="chart-section">
+                <h2>Ventas por Producto</h2>
+                <div class="chart-container">
+                    <canvas id="salesChart"></canvas>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
